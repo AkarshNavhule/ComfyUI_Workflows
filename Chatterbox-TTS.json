@@ -1,0 +1,401 @@
+{
+  "id": "dba002a2-22d7-4050-a716-4d7196a0d14b",
+  "revision": 0,
+  "last_node_id": 34,
+  "last_link_id": 51,
+  "nodes": [
+    {
+      "id": 9,
+      "type": "Note",
+      "pos": [
+        312.01477476901437,
+        796.4715917187498
+      ],
+      "size": [
+        226.76883085897146,
+        183.25842108608276
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The models will be automatically downloaded upon execution of the nodes.\n\n- Models from:\nhttps://huggingface.co/ResembleAI/chatterbox\n\n- Models are downloaded in following folder:\nComfyUI\\models\\tts\\chatterbox\\resembleai_default_voice\n\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 31,
+      "type": "LoadAudio",
+      "pos": [
+        278.06654438216725,
+        -38.88639590354382
+      ],
+      "size": [
+        222.798828125,
+        136
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            50
+          ]
+        }
+      ],
+      "title": "Source Voice",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.38",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "Gordon Ramsay Voice.mp3",
+        null,
+        null
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 34,
+      "type": "LoadAudio",
+      "pos": [
+        281.98076701901465,
+        159.9029702282922
+      ],
+      "size": [
+        222.798828125,
+        136
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            51
+          ]
+        }
+      ],
+      "title": "target Voice",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.38",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "Joe_Rogan_Voice.mp3",
+        null,
+        null
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 33,
+      "type": "ChatterboxVC",
+      "pos": [
+        557.22138857162,
+        19.1330892282921
+      ],
+      "size": [
+        388.5516662597656,
+        174
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "source_audio",
+          "type": "AUDIO",
+          "link": 50
+        },
+        {
+          "name": "target_voice_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "name": "converted_audio",
+          "type": "AUDIO",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-ChatterboxTTS",
+        "ver": "8fc60925cbab607e0f08e0d418c4504e0fcd4842",
+        "Node name for S&R": "ChatterboxVC"
+      },
+      "widgets_values": [
+        "resembleai_default_voice",
+        10,
+        1,
+        0.7,
+        false
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 32,
+      "type": "SaveAudio",
+      "pos": [
+        998.6222064427136,
+        19.873109980245225
+      ],
+      "size": [
+        210,
+        112
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 49
+        }
+      ],
+      "outputs": [],
+      "title": "Output Conversion",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.38",
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "audio/ComfyUI"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SaveAudio",
+      "pos": [
+        1027.898022745028,
+        594.7514159463777
+      ],
+      "size": [
+        229.1202243101768,
+        129.84928626212377
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 48
+        }
+      ],
+      "outputs": [],
+      "title": "Output Text2Voice",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.38",
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "audio/ComfyUI"
+      ]
+    },
+    {
+      "id": 28,
+      "type": "ChatterboxTTS",
+      "pos": [
+        579.6294239648441,
+        591.5530561035156
+      ],
+      "size": [
+        400,
+        409.4891052246094
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio_prompt",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 47
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-ChatterboxTTS",
+        "ver": "8fc60925cbab607e0f08e0d418c4504e0fcd4842",
+        "Node name for S&R": "ChatterboxTTS"
+      },
+      "widgets_values": [
+        "resembleai_default_voice",
+        "Hello guys, its Akarsh here. first of all welcome to Lobster Labs. we are thrilled to have you here",
+        1000,
+        1,
+        0.5,
+        1,
+        0.5,
+        1.2,
+        0.05,
+        1,
+        472693959026124,
+        "randomize",
+        false
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4,
+      "type": "LoadAudio",
+      "pos": [
+        314.9755879287995,
+        603.6514119794355
+      ],
+      "size": [
+        222.798828125,
+        136
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            47
+          ]
+        }
+      ],
+      "title": "Target Voice",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.38",
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "Tuesday, 8h36m PM.m4a",
+        null,
+        null
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    }
+  ],
+  "links": [
+    [
+      47,
+      4,
+      0,
+      28,
+      0,
+      "AUDIO"
+    ],
+    [
+      48,
+      28,
+      0,
+      7,
+      0,
+      "AUDIO"
+    ],
+    [
+      49,
+      33,
+      0,
+      32,
+      0,
+      "AUDIO"
+    ],
+    [
+      50,
+      31,
+      0,
+      33,
+      0,
+      "AUDIO"
+    ],
+    [
+      51,
+      34,
+      0,
+      33,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "Chatterbox - TTS",
+      "bounding": [
+        292.66365883789035,
+        509.9004999999998,
+        973.8419535156249,
+        506.8834650683593
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Chatterbox - VC",
+      "bounding": [
+        254.48746344466664,
+        -114.53924077170785,
+        970.1447000000003,
+        461.83727999999996
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.024728890678875,
+      "offset": [
+        -123.43783155506085,
+        -234.5667852940644
+      ]
+    },
+    "frontendVersion": "1.41.21",
+    "workflowRendererVersion": "LG",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
